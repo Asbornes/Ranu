@@ -1,4 +1,5 @@
 # Ranu untuk Android
+**[⬇ Unduh Ranu untuk Android (.apk)](https://github.com/Asbornes/Ranu/releases/latest/download/Ranu.apk)**
 
 Ranu adalah aplikasi Android untuk menyimpan video publik atau audionya agar bisa diputar kembali secara luring. Kamu bisa membagikan tautan dari TikTok, Instagram Reels, YouTube Shorts, dan situs lain yang didukung langsung ke Ranu. Pengunduhan dan konversi berlangsung di perangkatmu.
 
