@@ -1,41 +1,29 @@
 # Ranu untuk Android
 
-Unduh satu video publik melalui tautan TikTok, Instagram Reels, YouTube, Shorts, atau situs lain yang dikenali yt-dlp. Aplikasi memproses berkas di perangkat. Target perangkat adalah Android 10 ke atas dengan CPU ARM64 atau emulator x86_64.
+Ranu adalah aplikasi Android untuk menyimpan video publik atau audionya agar bisa diputar kembali secara luring. Kamu bisa membagikan tautan dari TikTok, Instagram Reels, YouTube Shorts, dan situs lain yang didukung langsung ke Ranu. Pengunduhan dan konversi berlangsung di perangkatmu.
 
-## Membuat APK di Windows
+## Sebelum mengunduh
 
-1. Ekstrak ZIP lalu buka folder Ranu di VS Code. Pasang Android Studio beserta Android SDK di laptop.
-2. Di Android Studio buka **SDK Manager**. Pasang Android SDK Platform 36. Pada **SDK Tools** aktifkan **Show Package Details**, lalu pasang Android SDK Build-Tools 35.0.0 dan NDK (Side by side) 28.2.13676358. Terima lisensinya.
-3. Di terminal PowerShell pada folder yang berisi Bangun-APK.ps1, jalankan perintah di bawah. Build pertama memerlukan internet untuk mengambil Gradle dan dependensi. Skrip mendeteksi JDK bawaan Android Studio jika JAVA_HOME kosong. Jika memakai JDK tersendiri gunakan JDK 17 atau 21.
-   
-   ```powershell
-   powershell -NoProfile -ExecutionPolicy RemoteSigned -File .\Bangun-APK.ps1
-   ```
+Saat kamu menempelkan tautan, Ranu otomatis menyiapkan pratinjau. Jika informasinya tersedia, kamu bisa melihat gambar, judul, durasi, dan perkiraan ukuran berkas. Unduhan dimulai setelah kamu memilih **Unduh sekarang**.
 
-   Jika Windows menandai skrip hasil ekstraksi sebagai unduhan, tinjau isinya, lalu gunakan Properties → Unblock pada berkas skrip tersebut. Setelah proses sukses APK ada di `app/build/outputs/apk/debug/app-debug.apk`.
-4. Salin APK ke HP lalu buka untuk memasangnya. Untuk instalasi via USB debugging jalankan `adb install -r app/build/outputs/apk/debug/app-debug.apk`.
+Untuk video, tersedia pilihan MP4, MKV, dan WebM dengan resolusi sesuai sumber. Kalau hanya ingin mendengarkan audionya, kamu bisa memilih format seperti MP3, M4A, atau FLAC. Video yang menyediakan subtitle juga dapat disimpan bersama berkas teks terpisah dalam format SRT atau VTT.
 
-## Opsi build lewat GitHub
+## Saat dan sesudah mengunduh
 
-Simpan isi folder Ranu di root repository milikmu, termasuk .github/workflows/apk.yml. Di tab Actions pilih **Bangun APK Android**. Setelah build berhasil, unduh artefak **Ranu-Android**, ekstrak, lalu pasang APK di dalamnya.
+- **Progres dan notifikasi.** Pantau transfer dari layar unduhan atau notifikasi Android. Kamu bisa membatalkannya sebelum tahap penyimpanan dimulai. Ranu memberi tahu saat unduhan selesai atau gagal.
+- **Riwayat.** Cari unduhan berdasarkan nama, saring berdasarkan situs asal, lalu ketuk judul untuk memutarnya. Kamu juga bisa menghapus berkas yang dipilih dari perangkat.
+- **Folder tujuan.** Secara bawaan, hasil unduhan tersimpan di `Download/Ranu`. Kamu bisa memilih folder lain di Pengaturan.
 
-## Mengunduh
+## Sesuai kebiasaanmu
 
-1. Tempel tautan di Ranu, atau gunakan **Bagikan → Ranu** di aplikasi sumber.
-2. Ranu menyiapkan pratinjau secara otomatis. Periksa judul, gambar, durasi, dan perkiraan ukuran jika tersedia. Ukuran akhir dapat berubah setelah konversi.
-3. Pilih MP4, MKV, atau WebM untuk video. Resolusi diambil dari dimensi asli yang dilaporkan sumber, termasuk untuk konten vertikal. Untuk audio, pilih MP3, M4A, Opus, AAC, Vorbis (OGG), FLAC, atau WAV. Bitrate lossy adalah target encoder.
-4. Jika tersedia, pilih satu bahasa subtitle manual atau otomatis. Ranu menyimpan subtitle sebagai berkas SRT atau VTT terpisah di samping media.
-5. Tekan **Unduh sekarang**. Izinkan notifikasi untuk melihat progres dan hasil saat aplikasi berada di latar belakang. Unduhan dapat dibatalkan dari aplikasi atau notifikasi sebelum penyimpanan dimulai.
-6. Buka tab **Riwayat** untuk memutar media atau menghapus berkas dari perangkat.
+Di tab **Pengaturan**, kamu bisa mengaktifkan deteksi tautan dari clipboard agar Ranu langsung menyiapkan pratinjau ketika dibuka. Pilihan **Unduh Hanya Lewat Wi-Fi** menghentikan transfer jika Wi-Fi terputus. Tersedia juga tema terang, gelap, atau mengikuti sistem, semuanya dengan aksen hijau danau.
 
-Penggabungan video dan audio serta konversi membutuhkan ruang sementara. Durasi konversi bergantung pada ukuran video dan kecepatan HP. Saat aplikasi dibuka, Ranu memeriksa pembaruan mesin sebelum menyiapkan pratinjau pertama. Jika pembaruan gagal, Ranu menggunakan mesin yang sudah terpasang. Konten yang membutuhkan sesi login, siaran langsung aktif, dan media ber-DRM berada di luar cakupan versi ini. Video tanpa track subtitle tidak menampilkan pilihan bahasa.
+**Bersihkan Cache** membersihkan sisa berkas sementara. Jika ingin mengosongkan daftar unduhan sambil menyimpan koleksimu, **Hapus Semua Riwayat** menghapus catatan dan mempertahankan file video serta audio di perangkat.
 
-## Pengaturan
+## Tentang proyek
 
-Pilih folder tujuan melalui pemilih folder Android. Lokasi awal adalah **Download/Ranu**. Aktifkan **Deteksi Tautan Otomatis** untuk mengambil tautan dari clipboard ketika Ranu dibuka. **Unduh Hanya Lewat Wi-Fi** membatasi transfer media dan menghentikan unduhan jika koneksi Wi-Fi terputus.
+Ranu 1.2 mendukung Android 10 ke atas pada perangkat ARM64 dan emulator x86_64. Aplikasi ini ditujukan untuk tautan satu video publik yang bisa diakses tanpa login. Ketersediaan unduhan, resolusi, dan subtitle bergantung pada situs sumber.
 
-**Bersihkan Cache** membersihkan folder sementara unduhan. **Hapus Semua Riwayat** mengosongkan daftar dan mempertahankan berkas di perangkat. Tema tersedia dalam pilihan **Terang**, **Gelap**, dan **Ikuti Sistem**.
+Ranu dibangun dengan Kotlin. Mesin yt-dlp membaca tautan media, sedangkan FFmpeg menangani penggabungan dan konversi melalui youtubedl-android. [yt-dlp](https://github.com/yt-dlp/yt-dlp) · [FFmpeg](https://ffmpeg.org/legal.html) · [youtubedl-android](https://github.com/yausername/youtubedl-android)
 
-## Komponen
-
-Antarmuka Kotlin native, penyimpanan Android MediaStore, ekstraksi yt-dlp dan pemrosesan FFmpeg melalui youtubedl-android 0.18.1. Kode proyek Ranu menggunakan GPL-3.0. Sumber upstream dan informasi lisensi komponen tersedia di https://github.com/yausername/youtubedl-android, https://github.com/yt-dlp/yt-dlp dan https://ffmpeg.org/legal.html.
+Kode sumber Ranu menggunakan lisensi [GNU GPL v3](LICENSE).
