@@ -1,0 +1,47 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+android {
+    namespace 'id.ranu.download'
+    compileSdk 36
+    ndkVersion '28.2.13676358'
+    defaultConfig {
+        applicationId 'id.ranu.download'
+        minSdk 29
+        targetSdk 34
+        versionCode 3
+        versionName '1.2'
+        ndk { abiFilters 'arm64-v8a', 'x86_64' }
+    }
+    sourceSets.main.jniLibs.srcDir(layout.buildDirectory.dir('runtime-libs'))
+    packaging {
+        jniLibs {
+            useLegacyPackaging = true
+            pickFirsts += ['**/libc++_shared.so']
+        }
+        resources.excludes += ['META-INF/DEPENDENCIES','META-INF/INDEX.LIST']
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions { jvmTarget = '17' }
+}
+def ndkRoot = androidComponents.sdkComponents.ndkDirectory
+def copyRuntime = tasks.register('copyCppRuntime') {
+    def root = layout.buildDirectory.dir('runtime-libs')
+    outputs.dir(root)
+    doLast {
+        def prebuilt = new File(ndkRoot.get().asFile, 'toolchains/llvm/prebuilt')
+        ['arm64-v8a':'aarch64-linux-android', 'x86_64':'x86_64-linux-android'].each { abi, triple ->
+            def runtime = fileTree(prebuilt).matching { include "*/sysroot/usr/lib/${triple}/libc++_shared.so" }.singleFile
+            copy { from runtime; into new File(root.get().asFile, abi) }
+        }
+    }
+}
+tasks.named('preBuild').configure { dependsOn copyRuntime }
+dependencies {
+    implementation 'io.github.junkfood02.youtubedl-android:library:0.18.1'
+    implementation 'io.github.junkfood02.youtubedl-android:ffmpeg:0.18.1'
+}
